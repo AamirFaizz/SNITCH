@@ -6,8 +6,13 @@ const AuthApi = axios.create({
     withCredentials: true
 })
 
-export async function register({fullName, email, contact, password, isSeller}) {
-    const response = await AuthApi.post('/register', {fullName, email, contact, password, isSeller})
+export async function register({fullname, email, contact, password, isSeller}) {
+    const response = await AuthApi.post('/register', {fullname, email, contact, password, isSeller})
 
+    return response.data
+}
+
+export async function login({email, password}) {
+    const response = await AuthApi.post('/login', {email, password})
     return response.data
 }

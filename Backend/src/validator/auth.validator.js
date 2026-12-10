@@ -30,3 +30,12 @@ export const validateRegisterUser = [
 
     validateResult
 ]
+
+
+export const validateLoginUser = [
+    body("email")
+        .isEmail().withMessage("Invalid email format"),
+    body("password")
+        .notEmpty().withMessage("Password is required"),
+    validateResult
+]

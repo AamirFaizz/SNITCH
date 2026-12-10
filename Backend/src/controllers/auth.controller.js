@@ -56,8 +56,22 @@ async function RegisterUser(req, res) {
 }
 
 
+async function LoginUser(req, res) {
+    const { email, password } = req.body;
 
+    const user = await userModel.findOne({ email });
 
+    if (!user) {
+        return res.status(400).json({ message: "Invalid email or password" });
+    }
 
+    const isMatch = await user.comparePassword(password);
 
-export default { RegisterUser }
+    if (!isMatch) {
+        return res.status(400).json({ message: "Invalid email or password" });
+    }
+
+    await sendTokenResponse(user, res, "User logged in successfully")
+}
+
+export default { RegisterUser, LoginUser }
