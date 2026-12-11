@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken'
 import config from '../config/config.js'
 
 
-async function sendTokenResponse(user, res,message) {
+async function sendTokenResponse(user, res, message) {
     const token = jwt.sign({
         id: user._id
     },
@@ -27,7 +27,7 @@ async function sendTokenResponse(user, res,message) {
     })
 }
 
-async function RegisterUser(req, res) {
+export async function RegisterUser(req, res) {
     const { fullname, email, contact, password, isSeller } = req.body
 
     try {
@@ -43,7 +43,7 @@ async function RegisterUser(req, res) {
             })
         }
 
-        const user = await userModel.create({ fullname, email, contact, password, role: isSeller ? 'seller' : 'buyer'})
+        const user = await userModel.create({ fullname, email, contact, password, role: isSeller ? 'seller' : 'buyer' })
 
         await sendTokenResponse(user, res, 'User registered successfully')
 
@@ -56,7 +56,7 @@ async function RegisterUser(req, res) {
 }
 
 
-async function LoginUser(req, res) {
+export async function LoginUser(req, res) {
     const { email, password } = req.body;
 
     const user = await userModel.findOne({ email });
@@ -74,4 +74,9 @@ async function LoginUser(req, res) {
     await sendTokenResponse(user, res, "User logged in successfully")
 }
 
-export default { RegisterUser, LoginUser }
+export async function googlecallback(req, res) {
+    console.log(req.user)
+    res.redirect('http://localhost:5173/')
+}
+
+// export default { RegisterUser, LoginUser, googlecallback }

@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useAuth } from "../hook/useAuth"
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 const Register = () => {
 
@@ -130,6 +130,8 @@ const Register = () => {
               </div>
               <label htmlFor="isSeller" className="text-sm text-[#e5e2e1] group-hover:text-[#FFD700] cursor-pointer select-none transition-colors duration-300">Register as Seller</label>
             </div>
+
+            <a className='underline text-amber-300' href='/api/auth/google'>Continu with Google</a>
 
             {/* Submit Button */}
             <button
