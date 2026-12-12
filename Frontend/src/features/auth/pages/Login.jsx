@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useAuth } from "../hook/useAuth";
 import { useNavigate } from "react-router";
+import ContinueWithGoogle from '../components/ContinueWithGoogle';
 
 const Login = () => {
 
@@ -89,6 +90,7 @@ const Login = () => {
               />
             </div>
 
+
             {/* Submit Button */}
             <button
               type="submit"
@@ -96,6 +98,8 @@ const Login = () => {
             >
               Sign In
             </button>
+
+            <ContinueWithGoogle />
 
             <div className="text-center mt-6">
               <a href="/register" className="text-sm text-[#999077] hover:text-[#FFD700] transition-colors border-b border-transparent hover:border-[#FFD700] py-0.5">

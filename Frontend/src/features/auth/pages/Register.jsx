@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useAuth } from "../hook/useAuth"
 import { Link, useNavigate } from 'react-router';
+import ContinueWithGoogle from '../components/ContinueWithGoogle';
 
 const Register = () => {
 
@@ -18,7 +19,7 @@ const Register = () => {
     e.preventDefault()
 
     try {
-      await handleRegister({fullname, email, password, contact, isSeller})
+      await handleRegister({ fullname, email, password, contact, isSeller })
       navigate('/')
     } catch (error) {
       console.log('register failed', error);
@@ -131,7 +132,7 @@ const Register = () => {
               <label htmlFor="isSeller" className="text-sm text-[#e5e2e1] group-hover:text-[#FFD700] cursor-pointer select-none transition-colors duration-300">Register as Seller</label>
             </div>
 
-            <a className='underline text-amber-300' href='/api/auth/google'>Continu with Google</a>
+            
 
             {/* Submit Button */}
             <button
@@ -140,6 +141,8 @@ const Register = () => {
             >
               Sign Up
             </button>
+
+            <ContinueWithGoogle />
 
             <div className="text-center mt-6">
               <a href="/login" className="text-sm text-[#999077] hover:text-[#FFD700] transition-colors border-b border-transparent hover:border-[#FFD700] py-0.5">

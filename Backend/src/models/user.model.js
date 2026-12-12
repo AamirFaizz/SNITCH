@@ -13,15 +13,22 @@ const userSchema = new mongoose.Schema({
         unique: true
     },
     contact: {
-        type: String, required: true, unique: true
+        type: String, required: false,
     },
 
-    password: { type: String, required: true },
+    password: {
+        type: String, required: function () {
+            return !this.googleId;
+        }
+    },
 
     role: {
         type: String,
         enum: ['buyer', 'seller'],
         default: 'buyer'
+    },
+    googleId: {
+        type: String
     }
 }, { timestamps: true })
 
