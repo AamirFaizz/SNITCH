@@ -1,7 +1,7 @@
 
 import express from 'express'
 import { authenticateSeller } from '../middlewares/auth.middleware.js'
-import { createProduct, getSellerProduct } from '../controllers/product.controller.js'
+import { createProduct, getAllProducts, getSellerProduct } from '../controllers/product.controller.js'
 import multer from 'multer'
 import { ProductValidator } from '../validator/product.validator.js'
 
@@ -17,5 +17,7 @@ const router = express.Router()
 router.post('/', authenticateSeller, upload.array('images', 7), ProductValidator, createProduct)
 
 router.get('/seller', authenticateSeller, getSellerProduct)
+
+router.get('/', getAllProducts)
 
 export default router

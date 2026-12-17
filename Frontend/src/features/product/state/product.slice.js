@@ -4,16 +4,20 @@ import { createSlice } from '@reduxjs/toolkit'
 const productSlice = createSlice({
     name: 'product',
     initialState: {
-        sellerProducrts: []
+        sellerProducrts: [],
+        products: []
     },
     reducers: {
         setSellerProduct: (state, action) => {
             state.sellerProducrts = action.payload
+        },
+        setProducts: (state, action) => {
+            state.products = action.payload
         }
     }
 })
 
 
-export const { setSellerProduct } = productSlice.actions
+export const { setSellerProduct, setProducts } = productSlice.actions
 
 export default productSlice.reducer

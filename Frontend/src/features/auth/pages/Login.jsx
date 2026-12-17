@@ -16,8 +16,15 @@ const Login = () => {
     e.preventDefault()
 
     try {
-      await handleLogin({ email, password })
-      navigate('/')
+      const user = await handleLogin({ email, password })
+
+      if (user.role == 'buyer') {
+        navigate('/')
+
+      } else if (user.role == 'seller') {
+        navigate('/seller/dashboard')
+      }
+
     } catch (error) {
       console.log('Login Failed', error)
     }
