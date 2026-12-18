@@ -4,12 +4,14 @@ import Register from '../features/auth/pages/Register.jsx'
 import Login from '../features/auth/pages/Login.jsx'
 import CreateProduct from '../features/product/pages/CreateProduct.jsx'
 import Dashboard from '../features/product/pages/Dashboard.jsx'
+import Home from '../features/product/pages/Home.jsx'
+import ProductDetail from '../features/product/pages/ProductDetail.jsx'
 
 
 export const routes = createBrowserRouter([
     {
         path: '/',
-        element: <h1>Hello Aamir</h1>
+        element: <Home />
     },
     {
         path: '/register',
@@ -18,6 +20,10 @@ export const routes = createBrowserRouter([
     {
         path: '/login',
         element: <Login />
+    },
+    {
+        path: '/product/:productId',
+        element: <ProductDetail />
     },
     {
         path: 'seller',
