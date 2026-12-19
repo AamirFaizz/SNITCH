@@ -6,6 +6,7 @@ import CreateProduct from '../features/product/pages/CreateProduct.jsx'
 import Dashboard from '../features/product/pages/Dashboard.jsx'
 import Home from '../features/product/pages/Home.jsx'
 import ProductDetail from '../features/product/pages/ProductDetail.jsx'
+import SellerProductDetails from '../features/product/pages/SellerProductDetails.jsx'
 
 
 export const routes = createBrowserRouter([
@@ -35,6 +36,10 @@ export const routes = createBrowserRouter([
             {
                 path: "/seller/dashboard",
                 element: <Dashboard />
+            },
+            {
+                path: '/sellerproduct/:productId',
+                element: <SellerProductDetails />
             }
         ]
     }
