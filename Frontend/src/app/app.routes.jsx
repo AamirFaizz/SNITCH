@@ -4,6 +4,7 @@ import Register from '../features/auth/pages/Register.jsx'
 import Login from '../features/auth/pages/Login.jsx'
 import CreateProduct from '../features/product/pages/CreateProduct.jsx'
 import Dashboard from '../features/product/pages/Dashboard.jsx'
+import Protected from '../features/auth/components/Protected.jsx'
 import Home from '../features/product/pages/Home.jsx'
 import ProductDetail from '../features/product/pages/ProductDetail.jsx'
 import SellerProductDetails from '../features/product/pages/SellerProductDetails.jsx'
@@ -31,15 +32,21 @@ export const routes = createBrowserRouter([
         children: [
             {
                 path: "/seller/create-product",
-                element: <CreateProduct />
+                element: <Protected role='seller'>
+                    <CreateProduct />
+                </Protected>
             },
             {
                 path: "/seller/dashboard",
-                element: <Dashboard />
+                element: <Protected role='seller'>
+                    <Dashboard />
+                </Protected>
             },
             {
-                path: '/sellerproduct/:productId',
-                element: <SellerProductDetails />
+                path: '/seller/product/:productId',
+                element: <Protected role='seller'>
+                    <SellerProductDetails />
+                </Protected>
             }
         ]
     }
