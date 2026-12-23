@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react'
-import { useProduct } from '../hooks/useProduct';
+import { useProduct } from '../hook/useProduct';
 import { useParams } from 'react-router';
 
 // Helper icons
